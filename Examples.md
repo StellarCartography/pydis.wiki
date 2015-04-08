@@ -15,28 +15,8 @@ spectra.autoreduce('objlist.r.txt', 'flatlist.r.txt', 'biaslist.r.txt', 'HeNeAr.
                    stdstar='fiege34')
 ````
 
-These are the minimum arguments you need to supply to make autoreduce work. Some notes on each one:
+More information on the `autoreduce` function can be found at [this page on the wiki](https://github.com/jradavenport/spectra/wiki/autoreduce).
 
-- reduce the RED and BLUE channels in DIS separately!
-- the object list should *first* include the standard star, then all the targets to reduce
-- the keyword arg `stdstar` should be set to the name of the standard star from [https://github.com/jradavenport/spectra/tree/master/resources/onedstds/spec50cal](spec50cal)
-- the flat and bias lists should just be simple lists of all corresponding images to combine
-- the HeNeAr lamp image is applied to *all* images, both standard and target frames. This does not produce the best wavelength stability, and observers will probably want to take HeNeAr frames after each target or regularly throughout the night. Supporting multiple HeNeAr images is a future goal!
-
-
-*Many* keywords are available to customize the `autoreduce` function for most needs. Here is the full definition list with default parameters. (Note, even more args and kwargs are available for the individual functions that autoreduce calls)
-
-````python
-def autoreduce(speclist, flatlist, biaslist, HeNeAr_file,
-               stdstar='', trace1=False, ntracesteps=15,
-               airmass_file='kpnoextinct.dat',
-               flat_mode='spline', flat_order=9, flat_response=True,
-               apwidth=8,skysep=3,skywidth=7, skydeg=0,
-               HeNeAr_prev=False, HeNeAr_interac=False,
-               HeNeAr_tol=20, HeNeAr_order=3, displayHeNeAr=False,
-               trim=True, write_reduced=True,
-               display=True, display_final=True):
-````
 
 #### Manually reduce stuff
 You can also use each component of the reduction process. For example, if you wanted to combine all your flat and bias frames:
