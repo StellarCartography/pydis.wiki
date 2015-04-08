@@ -31,7 +31,7 @@ These are the minimum arguments you need to supply to make autoreduce work. Some
 
 - reduce the RED and BLUE channels in DIS separately!
 - the object list should *first* include the standard star, then all the targets to reduce
-- the keyword arg `stdstar` should be set to the name of the standard star from [https://github.com/jradavenport/spectra/tree/master/resources/onedstds/spec50cal](spec50cal)
+- the keyword arg `stdstar` should be set to the name of the standard star from [spec50cal](https://github.com/jradavenport/spectra/tree/master/resources/onedstds/spec50cal)
 - the flat and bias lists should just be simple lists of all corresponding images to combine
 - the HeNeAr lamp image is applied to *all* images, both standard and target frames. This does not produce the best wavelength stability, and observers will probably want to take HeNeAr frames after each target or regularly throughout the night. Supporting multiple HeNeAr images is a future goal!
 
