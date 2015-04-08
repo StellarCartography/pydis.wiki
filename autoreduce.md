@@ -1,4 +1,4 @@
-# autoreduce
+# The autoreduce function
 
 The goal is to make SPECTRA as easy to use while observing as possible. The `autoreduce` function makes this possible by wrapping all the components of the standard DIST reduction, and using basic assumptions. Steps in this reduction include:
 
