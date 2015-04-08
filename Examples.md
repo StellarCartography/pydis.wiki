@@ -11,8 +11,8 @@ sys.path.append('/path/to/spectra/')
 import spectra
     
 # reduce and extract the data with the fancy autoreduce script
-spectra.autoreduce('objlist.r.txt', 'flatlist.r.txt', 'biaslist.r.txt', 'HeNeAr.0005r.fits',
-                   stdstar='fiege34')
+wave, flux = spectra.autoreduce('objlist.r.txt', 'flatlist.r.txt', 'biaslist.r.txt',
+                                'HeNeAr.0005r.fits', stdstar='fiege34')
 ````
 
 More information on the `autoreduce` function can be found at [this page on the wiki](https://github.com/jradavenport/spectra/wiki/autoreduce).
