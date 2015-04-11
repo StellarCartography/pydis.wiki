@@ -33,11 +33,11 @@ wfit = spectra.HeNeAr_fit(HeNeAr_file, trim=True, fmask=fmask_out,
 
 After the lines are identified, you need to fit a smooth function between them. The polynomial fit and residual will be shown. Close this window and then in the terminal answer the question: should the polynomial order be changed (if so, enter an integer number) or is it OK (if so, enter a "d" for done)? 
 
-*SPECTRA* will then trace these lines along the y-axis, producing a full 2-d wavelength solution for the image.
+*SPECTRA* will then trace these lines along the y-axis, producing a full 2-d wavelength solution for the image. Be sure to keep this solution `wfit` around, as we'll need to apply to every image we want a spectrum from (science and flux standard).
 
 
 # Reduce the science image
-This is the "reduction" step, where we actually remove the bias and flat from the science image, and divide by the exposure time. The result is an image with units of counts/second.
+This is the "reduction" step, where we actually remove the bias and flat from the science image, and divide by the exposure time. The result is an image with units of counts/second. Everything (almost) is stored in numpy arrays, so performing simple math on them is trivial.
 ````python
 # the science image file name
 spec = 'object.0035r.fits'
@@ -73,70 +73,90 @@ Examining the image above you should see the bright horizontal spectrum across t
 Set `display=True` to see the trace over-plotted on the image. Make sure it doesn't wander. If it's not accurate enough, adjust the number of steps. For low Signal/Noise images, sometimes you have to use small values like `nsteps=7` to trace the spectrum.
 ````python
 # trace the science image
-trace = ap_trace(data, fmask=fmask_out, nsteps=50, interac=False, display=True)
+trace = spectra.ap_trace(data, fmask=fmask_out, nsteps=50, interac=False, display=True)
 
 # trace the flux standard image
-stdtrace = ap_trace(stddata, fmask=fmask_out, nsteps=50, interac=False, display=True)
+stdtrace = spectra.ap_trace(stddata, fmask=fmask_out, nsteps=50, interac=False, display=True)
 ````
 
 Now we extract the observed spectrum along this trace, for both the reduced object and the flux standard spectra. The result is a 1-d spectrum made by summing up the flux in each column in a range of +/- the aperture width. The sky is determined by fitting a polynomial along the column in two regions near the trace. Important consideration: if you choose a large sky region, or separate it a lot from the aperture, the sky will not be a good fit. This is because the HeNeAr lines (lines of constant wavelength) are bent and not perfectly vertical on the chip. Thus it is good to choose a small sky region. The `skydeg` parameter is the polynomial order to fit between the sky regions in each column. The default is `skydeg=0`, which is simply a median. A sky value at each pixel along the trace is returned. This routine also computes a flux error at each pixel along the trace.
 ````python
-ext_spec, sky, fluxerr = ap_extract(data, trace, apwidth=5,skysep=1,
+ext_spec, sky, fluxerr = spectra.ap_extract(data, trace, apwidth=5,skysep=1,
                                     skywidth=7, skydeg=0)
-ext_std, stdsky, stderr = ap_extract(stddata, trace, apwidth=5,skysep=1,
-                                     skywidth=7, skydeg=0)
+ext_std, stdsky, stderr = spectra.ap_extract(stddata, stdtrace, apwidth=5,
+                                     skysep=1, skywidth=7, skydeg=0)
 
 # subtract the sky from the 1-d spectrum
 flux_red = (ext_spec - sky) # the reduced object
 flux_std = (ext_std - stdsky) # the reduced flux standard
 ````
 
-
+You could make sure these values for the aperture and sky regions were sensible by plotting the image with the lines overlaid:
 
 ````python
-        xbins = np.arange(data.shape[1])
-        if display is True:
-            plt.figure()
-            plt.imshow(np.log10(data), origin='lower',aspect='auto',cmap=cm.Greys_r)
-            plt.plot(xbins, trace,'b',lw=1)
-            plt.plot(xbins, trace-apwidth,'r',lw=1)
-            plt.plot(xbins, trace+apwidth,'r',lw=1)
-            plt.plot(xbins, trace-apwidth-skysep,'g',lw=1)
-            plt.plot(xbins, trace-apwidth-skysep-skywidth,'g',lw=1)
-            plt.plot(xbins, trace+apwidth+skysep,'g',lw=1)
-            plt.plot(xbins, trace+apwidth+skysep+skywidth,'g',lw=1)
+xbins = np.arange(data.shape[1])
 
-            plt.title('(with trace, aperture, and sky regions)')
-            plt.show()
+plt.figure()
+plt.imshow(np.log10(data), origin='lower',aspect='auto',cmap=cm.Greys_r)
 
+# the trace
+plt.plot(xbins, trace,'b',lw=1)
 
-        wfinal = mapwavelength(trace, wfit, mode='poly')
+# the aperture
+plt.plot(xbins, trace-apwidth,'r',lw=1)
+plt.plot(xbins, trace+apwidth,'r',lw=1)
 
-        # plt.figure()
-        # plt.plot(wfinal,'r')
-        # plt.show()
+# the sky regions
+plt.plot(xbins, trace-apwidth-skysep,'g',lw=1)
+plt.plot(xbins, trace-apwidth-skysep-skywidth,'g',lw=1)
+plt.plot(xbins, trace+apwidth+skysep,'g',lw=1)
+plt.plot(xbins, trace+apwidth+skysep+skywidth,'g',lw=1)
 
-        # subtract local sky level, divide by exptime to get flux units
-        #     (counts / sec)
-        flux_red = (ext_spec - sky)
+plt.title('(with trace, aperture, and sky regions)')
+plt.show()
+````
 
-        # now correct the spectrum for airmass extinction
-        flux_red_x = AirmassCor(wfinal, flux_red, airmass,
-                                airmass_file=airmass_file)
+# Calibrate the spectrum
+We have a raw 1-d spectrum now, with flux measured at each pixel along the x-axis of the image along the trace. However, we want to calibrate the x-axis to use the wavelength solution we created before. You probably want to use `mode='poly'`, which is the default and thus optional to write.
 
-        # now get flux std IF stdstar is defined
-        # !! assume first object in list is std star !!
-        if (len(stdstar) > 0) and (i==0):
-            sens_flux = DefFluxCal(wfinal, flux_red_x, stdstar=stdstar,
-                                   mode='spline',polydeg=12)
-            sens_wave = wfinal
+The spectrum itself is currently in units of counts/second, and we need to apply a wavelength dependent correction for the observed airmass. We'll use the airmass file for APO included with *SPECTRA*. Note, this is different from the file that APO provided prior to April 2015 (an error in this file was noticed during the development of *SPECTRA*).
 
-        elif (len(stdstar) == 0) and (i==0):
-            # if 1st obj not the std, then just make array of 1's to multiply thru
-            sens_flux = np.ones_like(flux_red_x)
-            sens_wave = wfinal
+````python
+# map the wavelength using the HeNeAr fit
+wfinal = spectra.mapwavelength(trace, wfit, mode='poly')
+wfinalstd = spectra.mapwavelength(stdtrace, wfit, mode='poly')
 
-        # final step in reduction, apply sensfunc
-        ffinal,efinal = ApplyFluxCal(wfinal, flux_red_x, fluxerr, sens_wave, sens_flux)
+# correct the object and flux std for airmass extinction
+flux_red_x = spectra.AirmassCor(wfinal, flux_red, airmass,
+                                airmass_file='apoextinct.dat')
+flux_std_x = spectra.AirmassCor(wfinalstd, flux_std, stdairmass,
+                                airmass_file='apoextinct.dat')
+````
 
+#Flux calibration
+Now that we have the actual wavelength mapped to both the science target and the flux standard, and we've corrected them for their respective airmass, it's time for the final step: flux calibration. This is done by comparing the flux standard observation to a library of standard stars. For *SPECTRA* we have hard-coded the IRAF library "spec50cal". Any other standard could be put in this directory and used, or a different library could be used with a little hacking to the code if you're brave or desperate. `DefFluxCal` will try to avoid Balmer lines, but at present does not have a sophisticated interactive mode where you can delete bad points. Set `display=True` in `DefFluxCal` to see if the fit looks smooth and good and does not blow up at the edges.
+
+The sensitivity function is computed for the standard star, and has units of (erg/s/cm2/A) / (counts/s/cm2/A). The final step is to apply this sensfunc to the science target, which simply resamples the sensfunc on to the exact wavelengths as the target and then multiplies the observed 1-d spectrum by the sensitivity function. Note *SPECTRA* works in flux units, not magnitude units used by IRAF. As a reality check, you can also apply the sensfunc back to the standard star spectrum to make sure it looks right! 
+````python
+sensfunc = spectra.DefFluxCal(wfinalstd, flux_std_x,
+                              stdstar='feige34', mode='spline')
+
+# final step in reduction, apply sensfunc
+ffinal,efinal = spectra.ApplyFluxCal(wfinal, flux_red_x, fluxerr, 
+                                    wfinalstd, sensfunc)
+````
+
+Our final parameters for the science target are now `(wfinal, ffinal, efinal)`, the wavelength, flux, and flux error. Congratulations, you have fully reduced one spectrum in Python! If you'd like to view the result, you could do this:
+
+````python
+plt.figure()
+# plt.plot(wfinal, ffinal)
+plt.errorbar(wfinal, ffinal, yerr=efinal)
+plt.xlabel('Wavelength')
+plt.ylabel('Flux')
+plt.title(spec)
+#plot within percentile limits
+plt.ylim( (np.percentile(ffinal,2),
+           np.percentile(ffinal,98)) )
+plt.show()
 ````
