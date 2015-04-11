@@ -21,7 +21,7 @@ More information on the `autoreduce` function can be found at [this page on the 
 
 # Auto-reduce and co-add my data!
 
-So far the only variant on the `autoreduce` function is `ReduceCoAdd`. This behaves exactly like the former, but is a special version where all target frames are assumed to be of the same target. These frames are reduced (flats, biases), and then the images median combined. The normal extraction and calibration are then performed on this combined image!
+So far the only variant of the `autoreduce` function is `ReduceCoAdd`. This behaves exactly like the former, but is a special version where all target frames are assumed to be of the same target. These frames are reduced (flats, biases), and then the images median combined. The normal extraction and calibration are then performed on this combined image!
 
 Here is a reduction script where I reduced and co-added both the RED and BLUE channels for DIS, and plotted the results:
 
@@ -30,14 +30,18 @@ import spectra
 import numpy as np
 import matplotlib.pyplot as plt
 
-wr, fr = spectra.ReduceCoAdd('robj.lis','rflat.lis', 'rbias.lis',
+# function returns 3 arrays: wavelength, flux, fluxerror
+
+# do the RED chip
+wr, fr, er = spectra.ReduceCoAdd('robj.lis','rflat.lis', 'rbias.lis',
                    'UT150115/HeNeAr.0030r.fits', HeNeAr_prev=True,
                    stdstar='feige34',skydeg=0,
                    apwidth=6, skysep=1, skywidth=7, HeNeAr_order=5,
                    ntracesteps=15, HeNeAr_interac=True,
                    display=False, trace1=True)
 
-wb, fb = spectra.ReduceCoAdd('bobj.lis','bflat.lis', 'bbias.lis',
+# do the BLUE chip
+wb, fb, er = spectra.ReduceCoAdd('bobj.lis','bflat.lis', 'bbias.lis',
                    'UT150115/HeNeAr.0030b.fits', HeNeAr_prev=True,
                    stdstar='feige34',skydeg=0,
                    apwidth=6, skysep=1, skywidth=7,HeNeAr_order=2,
