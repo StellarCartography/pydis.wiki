@@ -68,5 +68,4 @@ bias = spectra.biascombine('biaslist.txt')
 flat, mask = spectra.flatcombine('flatlist.txt', bias)
 ````
 
-The resulting flat and bias frames are returned as numpy arrays. By default these functions will write files called **BIAS.fits** and **FLAT.fits**, unless a different name is specified using the `output = 'file.fits'` keyword.
-Note also that `flatcombine` returns both the data array and a 1-d "mask" array, which determines from the flat the portion of the CCD that is illuminated.
+There are many other functions available for the reduction process. 
