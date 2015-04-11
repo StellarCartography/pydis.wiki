@@ -26,15 +26,16 @@ Next, let's define the wavelength solution that will be used for our science ima
 
 ````python
 HeNeAr_file = 'HeNeAr.0030r.fits'
-wfit = spectra.HeNeAr_fit(HeNeAr_file, trim=True, fmask=fmask_out, interac=True,
-                      mode='poly', fit_order=5)
+wfit = spectra.HeNeAr_fit(HeNeAr_file, trim=True, fmask=fmask_out,
+                          interac=True, mode='poly', fit_order=5)
 ````
 
 
 # Reduce the science image
+This is the "reduction" step, where we actually remove the bias and flat from the science image, and divide by the exposure time. The result is an image with units of counts/second.
 ````python
 # the science image file name
-spec = 'object.0035r.fits`
+spec = 'object.0035r.fits'
 
 # open the image, get a couple important numbers
 raw, exptime, airmass = spectra.OpenImg(spec, trim=True)
@@ -53,7 +54,7 @@ plt.imshow(np.log10(data), origin='lower',aspect='auto',cmap=cm.Greys_r)
 plt.show()
 ````
 
-
+# Find and trace the spectrum aperture
 ````python
         # with reduced data, trace the aperture
         if (i==0) or (trace1 is False):
