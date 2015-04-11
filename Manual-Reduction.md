@@ -1,0 +1,1 @@
+Here is how to reduce some DIS data from start to finish with *SPECTRA*. Note, this entire process is reproduced in the `autoreduce` helper function.
