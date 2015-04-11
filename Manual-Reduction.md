@@ -29,6 +29,11 @@ HeNeAr_file = 'HeNeAr.0030r.fits'
 wfit = spectra.HeNeAr_fit(HeNeAr_file, trim=True, fmask=fmask_out,
                           interac=True, mode='poly', fit_order=5)
 ````
+*SPECTRA* will pull the very rough wavelength solution out of the header, take a slice through the image, and show you the 1-d emission line spectrum. Click on prominent peaks in the image (sample arc lamp spectra for DIS is provided by APO [here](http://www.apo.nmsu.edu/arc35m/Instruments/DIS/#4p2)), then in the Python terminal type the wavelength of the line you identified and press <return>. Each line is fit with a Gaussian to find the exact center. Repeat this until you've identified as many lines as you can. If you mess one up, click on it and enter a "d" for the wavelength. 
+
+After the lines are identified, you need to fit a smooth function between them. The polynomial fit and residual will be shown. Close this window and then in the terminal answer the question: should the polynomial order be changed (if so, enter an integer number) or is it OK (if so, enter a "d" for done)? 
+
+*SPECTRA* will then trace these lines along the y-axis, producing a full 2-d wavelength solution for the image.
 
 
 # Reduce the science image
@@ -37,14 +42,22 @@ This is the "reduction" step, where we actually remove the bias and flat from th
 # the science image file name
 spec = 'object.0035r.fits'
 
-# open the image, get a couple important numbers
+# open the image, get the data and a couple important numbers
 raw, exptime, airmass = spectra.OpenImg(spec, trim=True)
 
 # remove bias and flat, divide by exptime
 data = ((raw - bias) / flat) / exptime
 ````
 
-If we wanted to look at this image in python, you might do this:
+You should also read in and reduce the flux standard star the same way:
+````python
+# the flux standard file name
+stdspec = 'Feige34.0065r.fits'
+stdraw, stdexptime, stdairmass = spectra.OpenImg(stdspec, trim=True)
+stddata= ((stdraw - bias) / flat) / stdexptime
+````
+
+If we wanted to look at the science image in python, you might do this:
 ````python
 import numpy as np
 import matplotlib.pyplot as plt
@@ -54,18 +67,33 @@ plt.imshow(np.log10(data), origin='lower',aspect='auto',cmap=cm.Greys_r)
 plt.show()
 ````
 
-# Find and trace the spectrum aperture
+# Find and trace the spectrum
+Examining the image above you should see the bright horizontal spectrum across the chip. We want to quantify this shape, tracing the flux across the chip along the wavelength dimension. If the target is bright and the spectrum is not too curved, this should be pretty simple! If there are multiple objects on the slit (multiple bright horizontal streaks in the image) then you want to select the target manually (`interac=True`). 
+
+Set `display=True` to see the trace over-plotted on the image. Make sure it doesn't wander. If it's not accurate enough, adjust the number of steps. For low Signal/Noise images, sometimes you have to use small values like `nsteps=7` to trace the spectrum.
 ````python
-        # with reduced data, trace the aperture
-        if (i==0) or (trace1 is False):
-            trace = ap_trace(data,fmask=fmask_out, nsteps=ntracesteps,
-                             recenter=trace_recenter, interac=trace_interac)
+# trace the science image
+trace = ap_trace(data, fmask=fmask_out, nsteps=50, interac=False, display=True)
 
-        # extract the spectrum, measure sky values along trace, get flux errors
-        ext_spec, sky, fluxerr = ap_extract(data, trace, apwidth=apwidth,
-                                            skysep=skysep,skywidth=skywidth,
-                                            skydeg=skydeg,coaddN=1)
+# trace the flux standard image
+stdtrace = ap_trace(stddata, fmask=fmask_out, nsteps=50, interac=False, display=True)
+````
 
+Now we extract the observed spectrum along this trace, for both the reduced object and the flux standard spectra. The result is a 1-d spectrum made by summing up the flux in each column in a range of +/- the aperture width. The sky is determined by fitting a polynomial along the column in two regions near the trace. Important consideration: if you choose a large sky region, or separate it a lot from the aperture, the sky will not be a good fit. This is because the HeNeAr lines (lines of constant wavelength) are bent and not perfectly vertical on the chip. Thus it is good to choose a small sky region. The `skydeg` parameter is the polynomial order to fit between the sky regions in each column. The default is `skydeg=0`, which is simply a median. A sky value at each pixel along the trace is returned. This routine also computes a flux error at each pixel along the trace.
+````python
+ext_spec, sky, fluxerr = ap_extract(data, trace, apwidth=5,skysep=1,
+                                    skywidth=7, skydeg=0)
+ext_std, stdsky, stderr = ap_extract(stddata, trace, apwidth=5,skysep=1,
+                                     skywidth=7, skydeg=0)
+
+# subtract the sky from the 1-d spectrum
+flux_red = (ext_spec - sky) # the reduced object
+flux_std = (ext_std - stdsky) # the reduced flux standard
+````
+
+
+
+````python
         xbins = np.arange(data.shape[1])
         if display is True:
             plt.figure()
