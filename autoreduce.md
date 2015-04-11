@@ -8,7 +8,8 @@ The goal is to make SPECTRA as easy to use while observing as possible. The `aut
 4. trace spectral aperture
 5. extract spectrum
 6. measure sky along extracted spectrum
-7. write output files
+7. apply flux calibration
+8. write output files
 
 Steps (3) - (7) are performed on every target frame and the flux standard star
 
