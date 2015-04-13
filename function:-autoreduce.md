@@ -37,7 +37,7 @@ These are the minimum arguments you need to supply to make autoreduce work. Some
 - the HeNeAr lamp image is applied to *all* images, both standard and target frames. This does not produce the best wavelength stability, and observers will probably want to take HeNeAr frames after each target or regularly throughout the night. Supporting multiple HeNeAr images is a future goal!
 
 
-*Many* keywords are available to customize the `autoreduce` function for most needs. Here is the full definition list with default parameters. (Note, even more args and kwargs are available for the individual functions that autoreduce calls)
+*Many* keywords are available to customize the `autoreduce` function for most needs. Here is the full definition list with default parameters.
 
 ````python
 def autoreduce(speclist, flatlist, biaslist, HeNeAr_file,
@@ -50,3 +50,4 @@ def autoreduce(speclist, flatlist, biaslist, HeNeAr_file,
                trim=True, write_reduced=True,
                display=True, display_final=True):
 ````
+Note: even more args and kwargs are available for the individual functions that autoreduce calls! Also, this might be slightly out of date. Always check out the API for `autoreduce` for the latest features!
