@@ -16,7 +16,7 @@ spectra.autoreduce('objlist.r.txt', 'flatlist.r.txt', 'biaslist.r.txt',
                    'HeNeAr.0005r.fits', stdstar='fiege34')
 ````
 
-More information on the `autoreduce` function can be found at [this page on the wiki](https://github.com/jradavenport/spectra/wiki/autoreduce).
+More information on the `autoreduce` function can be found at [this page](https://github.com/jradavenport/spectra/wiki/function:-autoreduce).
 
 
 
