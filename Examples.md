@@ -1,6 +1,7 @@
-# Auto-reduce my data!
+The goal is to make *SPECTRA* as easy to use as possible, taking away the fear of spectroscopy. Be sure to check out the [step-by-step guide](https://github.com/jradavenport/spectra/wiki/Manual-Reduction-Guide) to manual data reduction using *SPECTRA*, it's highly recommended for understanding the basic steps involved in 1-d spectroscopy.
 
-The goal is to make SPECTRA as easy to use while observing as possible. Here is an example of a script you might run over and over throughout the night to reduce all your data:
+# Auto-reduce my data!
+Here is an example of a script you might run over and over throughout the night while observing to reduce all your data, or reduce the whole night once you're home:
 
 ````python 
 # if SPECTRA isn't in the currnet working directory, add to path
@@ -11,8 +12,8 @@ sys.path.append('/path/to/spectra/')
 import spectra
     
 # reduce and extract the data with the fancy autoreduce script
-wave, flux = spectra.autoreduce('objlist.r.txt', 'flatlist.r.txt', 'biaslist.r.txt',
-                                'HeNeAr.0005r.fits', stdstar='fiege34')
+spectra.autoreduce('objlist.r.txt', 'flatlist.r.txt', 'biaslist.r.txt',
+                   'HeNeAr.0005r.fits', stdstar='fiege34')
 ````
 
 More information on the `autoreduce` function can be found at [this page on the wiki](https://github.com/jradavenport/spectra/wiki/autoreduce).
@@ -68,4 +69,4 @@ bias = spectra.biascombine('biaslist.txt')
 flat, mask = spectra.flatcombine('flatlist.txt', bias)
 ````
 
-There are many other functions available for the reduction process. 
+There are *many* other functions available for the reduction process. Check out the [step-by-step guide](https://github.com/jradavenport/spectra/wiki/Manual-Reduction-Guide) to manual data reduction using *SPECTRA* for more information!
