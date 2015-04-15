@@ -17,10 +17,13 @@ import spectra
 
 bias = spectra.biascombine('rbias.lis', trim=True)
 
-flat,fmask_out = spectra.flatcombine('rflat.lis', bias, trim=True, 
-                                 mode='spline', response=True, display=True)
+flat, fmask_out = spectra.flatcombine('rflat.lis', bias, trim=True, 
+                                      mode='spline', response=True, display=True)
+
 ````
-Now there should be newly created files named **FLAT.fits** and **BIAS.fits** in your directory. Note all the extra keyword arguments (aka "kwargs") for  `flatcombine`, which are used for removing the flatfield lamp's spectrum (called RESPONSE in IRAF).
+Now there should be newly created files named **FLAT.fits** and **BIAS.fits** in your directory. These default filenames can be changed for both functions using the `output='FILE.fits'` keyword. Note all the extra keyword arguments (aka "kwargs") for `flatcombine`, which are used for removing the flatfield lamp's spectrum (called RESPONSE in IRAF). If you're worried this is not being removed correctly, be sure to set `display=True` and check!
+
+The output from `biascombine` is simply a 2-d numpy array that contains the combined flat. The outputs from `flatcombine` are 1) the combined flat as a 2-d numpy array and 2) the "flat mask", a 1-d array that defines the illuminated portion of the chip along the y-axis (spatial dimension). You pass this to several functions later on. It is totally fine to *not* pass it to subsequent functions, just make sure you're consistent with it! I suggest you do use it.
 
 Next, let's define the wavelength solution that will be used for our science image. This is the most tedious manual step. We'll mimic IRAF and do the "identify" manually. While *SPECTRA* can do this automatically (set `interac=False`), the solution is often too crude for science use. If you have previously done the manual identify and picked out lines, you can skip the identify step by setting `previous=True`. We'll start with a random guess at the `fit_order` parameter, but if `interac=True` then we'll be prompted to adjust this interactively.
 
