@@ -18,13 +18,13 @@ Here is an example of a script you might run over and over throughout the night 
 ````python 
 # if SPECTRA isn't in the currnet working directory, add to path
 import sys
-sys.path.append('/path/to/spectra/')
+sys.path.append('/path/to/pydis/')
 
 # must import, of course
-import spectra
+import pydis
     
 # reduce and extract the data with the fancy autoreduce script
-spectra.autoreduce('objlist.r.txt', 'flatlist.r.txt', 'biaslist.r.txt', 'HeNeAr.0005r.fits',
+pydis.autoreduce('objlist.r.txt', 'flatlist.r.txt', 'biaslist.r.txt', 'HeNeAr.0005r.fits',
                    stdstar='fiege34')
 ````
 
