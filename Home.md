@@ -1,3 +1,3 @@
 My goal is to produce a bunch of worked examples, which you can pick from to suit your data reduction needs. Additionally, it should be easy to create scripts for new reduction scenarios. Some comments on the creation of this package can be found [here](http://jradavenport.github.io/2015/04/01/spectra.html).
 
-Check out the [Examples](https://github.com/jradavenport/spectra/wiki/Examples) page for a few working samples, or the [Manual Reduction](https://github.com/jradavenport/spectra/wiki/Manual-Reduction-Guide) page for a step-by-step guide to reducing data with *SPECTRA*
+Check out the [Examples](https://github.com/jradavenport/pydis/wiki/Examples) page for a few working samples, or the [Manual Reduction](https://github.com/jradavenport/pydis/wiki/Manual-Reduction-Guide) page for a step-by-step guide to reducing data with *pyDIS*
