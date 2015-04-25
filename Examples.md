@@ -1,22 +1,22 @@
-The goal is to make *SPECTRA* as easy to use as possible, taking away the fear of spectroscopy. Be sure to check out the [step-by-step guide](https://github.com/jradavenport/spectra/wiki/Manual-Reduction-Guide) to manual data reduction using *SPECTRA*, it's highly recommended for understanding the basic steps involved in 1-d spectroscopy.
+The goal is to make *pyDIS* as easy to use as possible, taking away the fear of spectroscopy. Be sure to check out the [step-by-step guide](https://github.com/jradavenport/pydis/wiki/Manual-Reduction-Guide) to manual data reduction using *pyDIS*, it's highly recommended for understanding the basic steps involved in 1-d spectroscopy.
 
 # Auto-reduce my data!
 Here is an example of a script you might run over and over throughout the night while observing to reduce all your data, or reduce the whole night once you're home:
 
 ````python 
-# if SPECTRA isn't in the currnet working directory, add to path
+# if pyDIS isn't in the currnet working directory, add to path
 import sys
-sys.path.append('/path/to/spectra/')
+sys.path.append('/path/to/pydis/')
 
 # must import, of course
-import spectra
+import pydis
     
 # reduce and extract the data with the fancy autoreduce script
-spectra.autoreduce('objlist.r.txt', 'flatlist.r.txt', 'biaslist.r.txt',
+pydis.autoreduce('objlist.r.txt', 'flatlist.r.txt', 'biaslist.r.txt',
                    'HeNeAr.0005r.fits', stdstar='fiege34')
 ````
 
-More information on the `autoreduce` function can be found at [this page](https://github.com/jradavenport/spectra/wiki/function:-autoreduce).
+More information on the `autoreduce` function can be found at [this page](https://github.com/jradavenport/pydis/wiki/function:-autoreduce).
 
 
 
@@ -27,14 +27,14 @@ So far the only variant of the `autoreduce` function is `ReduceCoAdd`. This beha
 Here is a reduction script where I reduced and co-added both the RED and BLUE channels for DIS, and plotted the results:
 
 ````python
-import spectra
+import pydis
 import numpy as np
 import matplotlib.pyplot as plt
 
 # function returns 3 arrays: wavelength, flux, fluxerror
 
 # do the RED chip
-wr, fr, er = spectra.ReduceCoAdd('robj.lis','rflat.lis', 'rbias.lis',
+wr, fr, er = pydis.ReduceCoAdd('robj.lis','rflat.lis', 'rbias.lis',
                    'UT150115/HeNeAr.0030r.fits', HeNeAr_prev=True,
                    stdstar='feige34',skydeg=0,
                    apwidth=6, skysep=1, skywidth=7, HeNeAr_order=5,
@@ -42,7 +42,7 @@ wr, fr, er = spectra.ReduceCoAdd('robj.lis','rflat.lis', 'rbias.lis',
                    display=False, trace1=True)
 
 # do the BLUE chip
-wb, fb, er = spectra.ReduceCoAdd('bobj.lis','bflat.lis', 'bbias.lis',
+wb, fb, er = pydis.ReduceCoAdd('bobj.lis','bflat.lis', 'bbias.lis',
                    'UT150115/HeNeAr.0030b.fits', HeNeAr_prev=True,
                    stdstar='feige34',skydeg=0,
                    apwidth=6, skysep=1, skywidth=7,HeNeAr_order=2,
@@ -65,8 +65,8 @@ plt.show()
 You can also use each component of the reduction process. For example, if you wanted to combine all your flat and bias frames:
 
 ````python 
-bias = spectra.biascombine('biaslist.txt')
-flat, mask = spectra.flatcombine('flatlist.txt', bias)
+bias = pydis.biascombine('biaslist.txt')
+flat, mask = pydis.flatcombine('flatlist.txt', bias)
 ````
 
-There are *many* other functions available for the reduction process. Check out the [step-by-step guide](https://github.com/jradavenport/spectra/wiki/Manual-Reduction-Guide) to manual data reduction using *SPECTRA* for more information!
+There are *many* other functions available for the reduction process. Check out the [step-by-step guide](https://github.com/jradavenport/pydis/wiki/Manual-Reduction-Guide) to manual data reduction using *pyDIS* for more information!
