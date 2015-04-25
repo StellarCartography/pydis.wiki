@@ -1,6 +1,6 @@
 # The autoreduce function
 
-The goal is to make SPECTRA as easy to use while observing as possible. The `autoreduce` function makes this possible by wrapping all the components of the standard DIST reduction, and using basic assumptions. Steps in this reduction include:
+The goal is to make *pyDIS* as easy to use while observing as possible. The `autoreduce` function makes this possible by wrapping all the components of the standard DIS reduction, and using basic assumptions. Steps in this reduction include:
 
 1. combines bias and flat images
 2. maps wavelength in the HeNeAr image
@@ -16,7 +16,7 @@ Steps (3) - (7) are performed on every target frame and the flux standard star
 Here is an example of a script you might run over and over throughout the night to reduce all your data:
 
 ````python 
-# if SPECTRA isn't in the currnet working directory, add to path
+# if pyDIS isn't in the currnet working directory, add to path
 import sys
 sys.path.append('/path/to/pydis/')
 
