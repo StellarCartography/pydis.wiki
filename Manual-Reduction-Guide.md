@@ -141,8 +141,8 @@ Now that we have the actual wavelength mapped to both the science target and the
 
 The sensitivity function is computed for the standard star, and has units of (erg/s/cm2/A) / (counts/s/cm2/A). The final step is to apply this sensfunc to the science target, which simply resamples the sensfunc on to the exact wavelengths as the target and then multiplies the observed 1-d spectrum by the sensitivity function. Note *pyDIS* works in flux units, not magnitude units used by IRAF. As a reality check, you can also apply the sensfunc back to the standard star spectrum to make sure it looks right! 
 ````python
-sensfunc = pydis.DefFluxCal(wfinalstd, flux_std_x,
-                              stdstar='feige34', mode='spline')
+sensfunc = pydis.DefFluxCal(wfinalstd, flux_std_x, mode='spline',
+                            stdstar='spec50cal/feige34.dat')
 
 # final step in reduction, apply sensfunc
 ffinal,efinal = pydis.ApplyFluxCal(wfinal, flux_red_x, fluxerr, 
