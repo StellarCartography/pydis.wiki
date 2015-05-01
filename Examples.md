@@ -13,7 +13,7 @@ import pydis
     
 # reduce and extract the data with the fancy autoreduce script
 pydis.autoreduce('objlist.r.txt', 'flatlist.r.txt', 'biaslist.r.txt',
-                   'HeNeAr.0005r.fits', stdstar='fiege34')
+                   'HeNeAr.0005r.fits', stdstar='spec50cal/fiege34.dat')
 ````
 
 More information on the `autoreduce` function can be found at [this page](https://github.com/jradavenport/pydis/wiki/function:-autoreduce).
@@ -36,7 +36,7 @@ import matplotlib.pyplot as plt
 # do the RED chip
 wr, fr, er = pydis.ReduceCoAdd('robj.lis','rflat.lis', 'rbias.lis',
                    'UT150115/HeNeAr.0030r.fits', HeNeAr_prev=True,
-                   stdstar='feige34',skydeg=0,
+                   stdstar='spec50cal/fiege34.dat',skydeg=0,
                    apwidth=6, skysep=1, skywidth=7, HeNeAr_order=5,
                    ntracesteps=15, HeNeAr_interac=True,
                    display=False, trace1=True)
@@ -44,7 +44,7 @@ wr, fr, er = pydis.ReduceCoAdd('robj.lis','rflat.lis', 'rbias.lis',
 # do the BLUE chip
 wb, fb, er = pydis.ReduceCoAdd('bobj.lis','bflat.lis', 'bbias.lis',
                    'UT150115/HeNeAr.0030b.fits', HeNeAr_prev=True,
-                   stdstar='feige34',skydeg=0,
+                   stdstar='spec50cal/fiege34.dat',skydeg=0,
                    apwidth=6, skysep=1, skywidth=7,HeNeAr_order=2,
                    ntracesteps=7, HeNeAr_interac=True,
                    display=False, trace1=True)
