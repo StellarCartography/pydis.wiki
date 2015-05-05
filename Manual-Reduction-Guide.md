@@ -46,7 +46,11 @@ This is the "reduction" step, where we actually remove the bias and flat from th
 spec = 'object.0035r.fits'
 
 # open the image, get the data and a couple important numbers
-raw, exptime, airmass = pydis.OpenImg(spec, trim=True)
+raw, exptime, airmass, _ = pydis.OpenImg(spec, trim=True)
+
+# the `_` is the approx. wavelength vector from header keywords, 
+# which we will neglect here since we have the HeNeAr image to get a 
+# better wavelength solution!
 
 # remove bias and flat, divide by exptime
 data = ((raw - bias) / flat) / exptime
@@ -56,7 +60,7 @@ You should also read in and reduce the flux standard star the same way:
 ````python
 # the flux standard file name
 stdspec = 'Feige34.0065r.fits'
-stdraw, stdexptime, stdairmass = pydis.OpenImg(stdspec, trim=True)
+stdraw, stdexptime, stdairmass, _ = pydis.OpenImg(stdspec, trim=True)
 stddata= ((stdraw - bias) / flat) / stdexptime
 ````
 
