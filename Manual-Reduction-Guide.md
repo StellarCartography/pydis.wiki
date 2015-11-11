@@ -46,11 +46,10 @@ This is the "reduction" step, where we actually remove the bias and flat from th
 spec = 'object.0035r.fits'
 
 # open the image, get the data and a couple important numbers
-raw, exptime, airmass, _ = pydis.OpenImg(spec, trim=True)
-
-# the `_` is the approx. wavelength vector from header keywords, 
-# which we will neglect here since we have the HeNeAr image to get a 
-# better wavelength solution!
+img = pydis.OpenImg(spec, trim=True)
+raw = img.data
+exptime = img.exptime
+airmass = img.airmass
 
 # remove bias and flat, divide by exptime
 data = ((raw - bias) / flat) / exptime
