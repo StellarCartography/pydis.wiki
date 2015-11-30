@@ -24,8 +24,8 @@ sys.path.append('/path/to/pydis/')
 import pydis
     
 # reduce and extract the data with the fancy autoreduce script
-pydis.autoreduce('objlist.r.txt', 'flatlist.r.txt', 'biaslist.r.txt', 
-                 'HeNeAr.0005r.fits', stdstar='spec50cal/fiege34.dat')
+wave, flux, err = pydis.autoreduce('objlist.r.txt', 'flatlist.r.txt', 'biaslist.r.txt', 
+                                   'HeNeAr.0005r.fits', stdstar='spec50cal/fiege34.dat')
 ````
 
 These are the minimum arguments you need to supply to make autoreduce work. Some notes on each one:
