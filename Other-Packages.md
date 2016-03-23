@@ -1,5 +1,6 @@
 PyDIS is not the only game in town for analyzing astronomical spectra using python, and is far behind other tools in some areas! Here is a list of other known packages that are related to this:
 
+* [specreduce](https://github.com/crawfordsm/specreduce): reduction software for optical spectra, from raw data to 1-d spec
 * [pyspeckit](https://github.com/pyspeckit/pyspeckit/): analysis and line/feature fitting toolkit for reduced spectra
 * [pyspectrograph](https://github.com/crawfordsm/pyspectrograph): tasks for modeling a spectrograph end-to-end, and analyze the raw data. Very powerful, but complex
 * [pysalt](https://github.com/saltastro/pysalt): Python/Pyraf package for reducing and analyzing SALT data
