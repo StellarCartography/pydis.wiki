@@ -7,13 +7,15 @@ PyDIS is not the only game in town for analyzing astronomical spectra using pyth
 * [pyspectrograph](https://github.com/crawfordsm/pyspectrograph): tasks for modeling a spectrograph end-to-end, and analyze the raw data. Very powerful, but complex
 * [pysalt](https://github.com/saltastro/pysalt): Python/Pyraf package for reducing and analyzing SALT data
 
-## Deal with Reduced Data
 
+## Manipulating Reduced Data
+* [specutils](https://github.com/astropy/specutils): Affiliate package for [astropy](https://github.com/astropy).  Useful for I/O, plotting, and some analysis of reduced spectra
+* [spectral-cube](https://github.com/radio-astro-tools/spectral-cube): reading and writing spectral data cubes
+* [specviz](https://github.com/spacetelescope/specviz): STSci package in development for visualizing 1-D spectra
+
+## Analyze Reduced Data
 * [pyspeckit](https://github.com/pyspeckit/pyspeckit/): analysis and line/feature fitting toolkit for reduced spectra
 * [PHEW](https://github.com/munazzaalam/PHEW): Python Equivalent Width fitting tool, using pyspeckit as backend and Monte Carlo for fitting
-* [specutils](https://github.com/astropy/specutils): Affiliate package for [astropy](https://github.com/astropy).  Useful for I/O, plotting, and some analysis of reduced spectra
 * [pysynphot](https://github.com/spacetelescope/pysynphot): STSci package for generating synthetic photometry from spectra
-* [specviz](https://github.com/spacetelescope/specviz): STSci package in development for visualizing 1-D spectra
-* [spectral-cube](https://github.com/radio-astro-tools/spectral-cube): reading and writing spectral data cubes
 * [Starfish](https://github.com/iancze/Starfish): tools for inference and fitting on high resolution spectroscopic data
 * [sick](https://github.com/andycasey/sick): inferring astrophysical parameters from noisy spectra
