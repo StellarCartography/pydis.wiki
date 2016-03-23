@@ -7,3 +7,4 @@ PyDIS is not the only game in town for analyzing astronomical spectra using pyth
 * [specultils](https://github.com/astropy/specutils): Affiliate package for [astropy](https://github.com/astropy), plotting and some analysis of reduced spectra
 * [pysynphot](https://github.com/spacetelescope/pysynphot): STSci package for generating synthetic photometry from spectra
 * [specviz](https://github.com/spacetelescope/specviz): STSci package in development for visualizing 1-D spectra
+* [spectral-cube](https://github.com/radio-astro-tools/spectral-cube): reading and writing spectral data cubes
