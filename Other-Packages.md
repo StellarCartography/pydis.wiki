@@ -22,3 +22,4 @@ PyDIS is not the only game in town for analyzing astronomical spectra using pyth
 * [sick](https://github.com/andycasey/sick): inferring astrophysical parameters from noisy spectra
 * [lsst_sims_photUtils](https://github.com/lsst/sims_photUtils): tools for converting spectra to magnitudes and calculating signal-to-noise.
 * [linetools](https://linetools.readthedocs.org/en/latest/): A package for the analysis of 1d astronomical spectra, especially quasar and galaxy spectra.
+* [ppxf](http://www-astro.physics.ox.ac.uk/~mxc/software/#ppxf): Penalized pixel fitting to extract stellar or gas kinematics or stellar pops from galaxy spectra.
