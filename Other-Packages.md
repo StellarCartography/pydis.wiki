@@ -20,3 +20,4 @@ PyDIS is not the only game in town for analyzing astronomical spectra using pyth
 * [Starfish](https://github.com/iancze/Starfish): tools for inference and fitting on high resolution spectroscopic data
 * [sick](https://github.com/andycasey/sick): inferring astrophysical parameters from noisy spectra
 * [lsst_sims_photUtils](https://github.com/lsst/sims_photUtils): tools for converting spectra to magnitudes and calculating signal-to-noise.
+* [linetools](https://linetools.readthedocs.org/en/latest/): A package for the analysis of 1d astronomical spectra, especially quasar and galaxy spectra.
