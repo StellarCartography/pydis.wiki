@@ -1,4 +1,4 @@
-PyDIS is not the only game in town for analyzing astronomical spectra using python, and is far behind other tools in some areas! Here is a list of other known packages that are related to this:
+PyDIS is not the only game in town for analyzing astronomical spectra using python, and is far behind other tools in some areas! Here is a list of other known related packages:
 
 ## Reduce Raw Data
 
