@@ -7,6 +7,7 @@ PyDIS is not the only game in town for analyzing astronomical spectra using pyth
 * [pyspectrograph](https://github.com/crawfordsm/pyspectrograph): tasks for modeling a spectrograph end-to-end, and analyze the raw data. Very powerful, but complex
 * [pysalt](https://github.com/saltastro/pysalt): Python/Pyraf package for reducing and analyzing SALT data
 * [pyhrs](https://github.com/saltastro/pyhrs): Software for reducing observations from the SALT High Resolution Spectrograph
+* [longslit](https://github.com/adrn/GaiaPairsFollowup/tree/master/comoving_rv/longslit): by Adrian Price-Whelan
 
 
 ## Manipulating Reduced Data
